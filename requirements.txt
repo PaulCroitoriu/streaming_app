@@ -1,0 +1,4 @@
+# aiohttp gives us an async HTTP server with streaming responses,
+# which is exactly what we need to apply a per-connection token-bucket
+# limiter between file reads and socket writes.
+aiohttp==3.10.5

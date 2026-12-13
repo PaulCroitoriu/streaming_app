@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>DASH Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style/style.css">
+</head>
+
+<body>
+  <main class="layout">
+
+    <!-- Left column: video, play controls, live stats. -->
+    <section class="player">
+      <div class="stage">
+        <video id="video" playsinline controls controlsList="nodownload"></video>
+        <!-- Shown when the buffer runs empty and playback has to stop. -->
+        <div id="rebuffering" class="hidden" role="status" aria-live="polite">
+          Rebuffering&hellip;
+        </div>
+      </div>
+
+      <div class="play-row">
+        <button id="play-btn" class="play">Play</button>
+        <div id="status" class="status status-idle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-label" class="status-label">Idle</span>
+        </div>
+      </div>
+
+      <!-- Live stats. player.js updates the <dd> values in real time. -->
+      <dl class="stats">
+        <div class="stat">
+          <dt>Quality</dt>
+          <dd id="stat-quality">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Throughput</dt>
+          <dd id="stat-throughput">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Buffer</dt>
+          <dd id="stat-buffer">&mdash;</dd>
+        </div>
+        <div class="stat">
+          <dt>Stalls</dt>
+          <dd id="stat-stalls">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Right column: bandwidth limit and switch log. -->
+    <aside class="side">
+
+      <!-- Bandwidth control panel. -->
+      <section id="control" class="block">
+        <div class="block-head">
+          <h2>Bandwidth limit</h2>
+          <span class="cap">Current: <strong id="cap-display">&mdash;</strong></span>
+        </div>
+
+        <div class="presets">
+          <button data-rate="200000">200 kbps</button>
+          <button data-rate="300000">300 kbps</button>
+          <button data-rate="1000000">1 Mbps</button>
+          <button data-rate="3000000">3 Mbps</button>
+          <button data-rate="7000000">7 Mbps</button>
+          <button data-rate="15000000">15 Mbps</button>
+          <button data-rate="null" class="preset-wide">Unlimited</button>
+        </div>
+
+        <div class="custom">
+          <input type="number" id="custom-kbps" min="100" step="1" placeholder="min 100 kbps"
+            aria-label="Custom bandwidth limit in kbps">
+          <button id="apply-custom">Apply</button>
+        </div>
+      </section>
+
+      <!-- ABR switch log. player.js replaces the content after each switch. -->
+      <section class="block">
+        <div class="block-head">
+          <h2>Switches</h2>
+        </div>
+        <div id="stat-switches" class="switch-log">
+          <div class="empty">No switches yet.</div>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ES module entry point. The /static route serves files from the client/ folder. -->
+  <script type="module" src="/static/scripts/player.js"></script>
+</body>
+
+</html>

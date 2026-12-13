@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Media — big files, regenerable from input.mp4
+media/input/*
+media/dash/*
+!media/input/.gitkeep
+!media/dash/.gitkeep
+
+# Editor junk
+.vscode/
+.idea/
